@@ -31,7 +31,8 @@ const PORT = process.env.PORT ? parseInt(process.env.PORT) : 3001;
 // ─── Environment Configuration ────────────────────────────────────────
 // Points to the external data API. In dev this loops back to our own mock
 // endpoints; in production point to real Facebook/Shopee/etc. base URLs.
-const EXTERNAL_API_BASE_URL = process.env.EXTERNAL_API_BASE_URL || `http://localhost:${PORT}`;
+const EXTERNAL_API_BASE_URL = process.env.EXTERNAL_API_BASE_URL || 
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : `http://localhost:${PORT}`);
 const SUPABASE_URL = process.env.SUPABASE_URL || "http://127.0.0.1:54321";
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
 
